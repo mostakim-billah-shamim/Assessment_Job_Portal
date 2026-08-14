@@ -1,0 +1,45 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+{{title}}
+{% endblock title %}
+
+
+{% block body %}
+<h1 class="text-center text-primary">{{title}}</h1>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+
+{% for i in jobs %}
+    
+
+    
+    <div class="col">
+        <div class="card h-100">            
+            <div class="card-body">
+                <h5 class="card-title">Title: {{i.job.title}}</h5>
+                <h5 class="card-title">Title: {{i.seeker.name}}</h5>
+                <h5 class="card-title">Category: {{i.job.category}}</h5>
+                <h5 class="card-title">
+                Skills: 
+                {% for j in i.job.skill.all %}
+                    {{j.name}}
+                {% endfor %}
+                    
+
+                </h5>
+                <p class="card-text">Company: {{i.job.recruiter.company_info}}</p>
+                <p class="card-text">Description: {{i.job.description}}</p>
+                <p class="card-text">Description: {{i.status}}</p>
+                {% if request.user.user == 'recruiter' %}
+                <a class="btn btn-outline-success" href="{% url 'shortlist' i.id %}">Short Listed</a>
+                <a class="btn btn-outline-danger" href="{% url 'reject' i.id %}">Rejected</a>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">Last updated {{i.time|date:'d M Y'}}</small>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock body %}
